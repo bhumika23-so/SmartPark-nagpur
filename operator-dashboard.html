@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="SmartPark Nagpur Parking Operator Dashboard — Manage Nagpur parking facilities, update manual availability, and review driver reports."
+  />
+  <title>Operator Dashboard — SmartPark Nagpur</title>
+
+  <!-- Match Existing Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/operator-dashboard.css" />
+</head>
+<body class="op-body">
+  <a class="skip-link" href="#op-main">Skip to operator dashboard content</a>
+
+  <div class="op-shell">
+    <!-- 1. Sidebar Navigation -->
+    <aside class="op-sidebar" id="op-sidebar" aria-label="Parking Operator Navigation">
+      <div class="op-sidebar-top">
+        <a href="index.html" class="brand" aria-label="SmartPark Nagpur Homepage">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="28" height="28" rx="8" fill="#10B981" />
+              <path
+                d="M9.5 21V7.5H15.2C18.1 7.5 19.9 9.2 19.9 11.8C19.9 14.4 18.1 16.1 15.2 16.1H12.3V21H9.5ZM12.3 13.7H14.9C16.3 13.7 17.1 13 17.1 11.8C17.1 10.6 16.3 9.9 14.9 9.9H12.3V13.7Z"
+                fill="#0A192F"
+              />
+            </svg>
+          </span>
+          <span class="brand-text">
+            <strong>SmartPark</strong>
+            <small>Operator Console</small>
+          </span>
+        </a>
+
+        <button
+          type="button"
+          class="op-sidebar-close"
+          id="op-sidebar-close"
+          aria-label="Close sidebar navigation"
+        >
+          &times;
+        </button>
+      </div>
+
+      <nav class="op-sidebar-nav" aria-label="Operator Sections">
+        <button type="button" class="op-nav-link active" data-view="dashboard">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="9" rx="1" />
+            <rect x="14" y="3" width="7" height="5" rx="1" />
+            <rect x="14" y="12" width="7" height="9" rx="1" />
+            <rect x="3" y="16" width="7" height="5" rx="1" />
+          </svg>
+          <span>Dashboard</span>
+        </button>
+
+        <button type="button" class="op-nav-link" data-view="facilities">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M3 21h18" />
+            <path d="M5 21V7l8-4v18" />
+            <path d="M19 21V11l-6-4" />
+            <path d="M9 9v.01" />
+            <path d="M9 12v.01" />
+            <path d="M9 15v.01" />
+          </svg>
+          <span>My Parking Facilities</span>
+        </button>
+
+        <button type="button" class="op-nav-link" data-view="availability">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M12 20h9" />
+            <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" />
+          </svg>
+          <span>Availability Management</span>
+        </button>
+
+        <button type="button" class="op-nav-link" data-view="reports">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z" />
+            <line x1="4" y1="22" x2="4" y2="15" />
+          </svg>
+          <span>Driver Reports</span>
+          <span class="op-nav-badge" id="pending-reports-badge">0</span>
+        </button>
+
+        <button type="button" class="op-nav-link" data-view="profile">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+            <circle cx="12" cy="7" r="4" />
+          </svg>
+          <span>Profile</span>
+        </button>
+      </nav>
+
+      <div class="op-sidebar-footer">
+        <a href="index.html" class="op-home-link">&larr; Public Homepage</a>
+
+        <button type="button" class="op-logout-btn" id="op-logout-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+            <polyline points="16 17 21 12 16 7" />
+            <line x1="21" y1="12" x2="9" y2="12" />
+          </svg>
+          <span>Logout</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Mobile Backdrop -->
+    <div class="op-backdrop hidden" id="op-backdrop"></div>
+
+    <!-- Main Workspace -->
+    <div class="op-workspace">
+      <header class="op-topbar">
+        <div class="op-topbar-left">
+          <button
+            type="button"
+            class="op-mobile-menu-btn"
+            id="op-mobile-menu-btn"
+            aria-label="Open operator navigation"
+            aria-controls="op-sidebar"
+            aria-expanded="false"
+          >
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+          </button>
+
+          <div>
+            <h1 class="op-page-title">Parking Operator Console</h1>
+            <p class="op-page-subtitle">
+              Manage official Nagpur facility details, manually update reported availability, and review driver feedback.
+            </p>
+          </div>
+        </div>
+
+        <div class="op-topbar-pills">
+          <span class="demo-notice-pill">
+            <span class="notice-dot" aria-hidden="true"></span>
+            Sample Demo Data — Manual Updates Only
+          </span>
+          <span class="op-session-pill" id="op-session-pill">
+            Supabase Ready (Preview Mode)
+          </span>
+        </div>
+      </header>
+
+      <main class="op-main" id="op-main">
+        <!-- 2. Dashboard Overview View -->
+        <section class="op-view" id="view-dashboard" aria-label="Operator Dashboard Overview">
+          <div class="op-kpi-grid">
+            <article class="op-kpi-card">
+              <span class="op-kpi-label">Total Parking Spaces</span>
+              <strong class="op-kpi-value" id="kpi-total-spaces">0</strong>
+              <span class="op-kpi-meta">Combined sample capacity</span>
+            </article>
+
+            <article class="op-kpi-card op-kpi-emerald">
+              <span class="op-kpi-label">Available Spaces</span>
+              <strong class="op-kpi-value" id="kpi-available-spaces">0</strong>
+              <span class="op-kpi-meta">Operator-reported open bays</span>
+            </article>
+
+            <article class="op-kpi-card">
+              <span class="op-kpi-label">Occupied Spaces</span>
+              <strong class="op-kpi-value" id="kpi-occupied-spaces">0</strong>
+              <span class="op-kpi-meta">Auto-calculated (Total &minus; Available)</span>
+            </article>
+
+            <article class="op-kpi-card">
+              <span class="op-kpi-label">Number of Facilities</span>
+              <strong class="op-kpi-value" id="kpi-facilities-count">0</strong>
+              <span class="op-kpi-meta">Managed sample Nagpur lots</span>
+            </article>
+          </div>
+
+          <div class="op-overview-grid">
+            <section class="op-panel">
+              <div class="op-panel-header">
+                <div>
+                  <span class="section-eyebrow">Official Control</span>
+                  <h2>Facility Status Summary (Sample Data)</h2>
+                </div>
+                <button type="button" class="btn btn-primary btn-sm" data-jump="availability">
+                  Manage Availability
+                </button>
+              </div>
+              <div class="overview-facility-list" id="overview-facility-list">
+                <!-- Populated by js/operator-dashboard.js -->
+              </div>
+            </section>
+
+            <section class="op-panel">
+              <div class="op-panel-header">
+                <div>
+                  <span class="section-eyebrow">Advisory Queue</span>
+                  <h2>Recent Driver Reports</h2>
+                </div>
+                <button type="button" class="btn btn-outline-dark btn-sm" data-jump="reports">
+                  Open Reports
+                </button>
+              </div>
+              <p class="advisory-banner">
+                Driver reports are advisory feedback only. Only operators can change official facility availability.
+              </p>
+              <div class="overview-reports-list" id="overview-reports-list">
+                <!-- Populated by js/operator-dashboard.js -->
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <!-- 3. My Parking Facilities View -->
+        <section class="op-view hidden" id="view-facilities" aria-labelledby="facilities-heading">
+          <div class="op-panel">
+            <div class="op-panel-header">
+              <div>
+                <span class="section-eyebrow">Facility Registry</span>
+                <h2 id="facilities-heading">My Parking Facilities (Sample Data)</h2>
+                <p class="section-subtitle">
+                  Add new Nagpur parking facilities or update facility names, addresses, total capacity, hourly charges, and Open/Closed status.
+                </p>
+              </div>
+              <button type="button" class="btn btn-primary" id="add-facility-btn">
+                + Add Parking Facility
+              </button>
+            </div>
+
+            <div class="facilities-grid" id="facilities-grid">
+              <!-- Populated by js/operator-dashboard.js -->
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. Availability Management View -->
+        <section class="op-view hidden" id="view-availability" aria-labelledby="availability-heading">
+          <div class="op-panel">
+            <div class="op-panel-header">
+              <div>
+                <span class="section-eyebrow">Official Capacity Control</span>
+                <h2 id="availability-heading">Availability Management</h2>
+                <p class="section-subtitle">
+                  Manually update available spaces for each facility. Occupied spaces are calculated automatically, and available spaces cannot exceed total capacity.
+                </p>
+              </div>
+              <span class="demo-notice-pill">
+                <span class="notice-dot" aria-hidden="true"></span>
+                Manual Operator Updates (Not Sensor-Synced)
+              </span>
+            </div>
+
+            <div class="availability-list" id="availability-list">
+              <!-- Populated by js/operator-dashboard.js -->
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. Driver Reports View -->
+        <section class="op-view hidden" id="view-reports" aria-labelledby="driver-reports-heading">
+          <div class="op-panel">
+            <div class="op-panel-header">
+              <div>
+                <span class="section-eyebrow">Driver Feedback</span>
+                <h2 id="driver-reports-heading">Driver Availability Reports (Sample Data)</h2>
+                <p class="section-subtitle">
+                  Inspect driver reports flagging possible discrepancies. Reviewing or marking a report as reviewed never modifies official availability automatically.
+                </p>
+              </div>
+
+              <div class="report-filter-pills" role="group" aria-label="Filter driver reports">
+                <button type="button" class="filter-pill active" data-report-filter="all">All</button>
+                <button type="button" class="filter-pill" data-report-filter="pending">Pending Review</button>
+                <button type="button" class="filter-pill" data-report-filter="reviewed">Reviewed</button>
+              </div>
+            </div>
+
+            <div class="reports-cards-list" id="operator-reports-list">
+              <!-- Populated by js/operator-dashboard.js -->
+            </div>
+          </div>
+        </section>
+
+        <!-- Profile View -->
+        <section class="op-view hidden" id="view-profile" aria-labelledby="op-profile-heading">
+          <div class="op-panel">
+            <div class="op-panel-header">
+              <div>
+                <span class="section-eyebrow">Account</span>
+                <h2 id="op-profile-heading">Operator Profile</h2>
+                <p class="section-subtitle">
+                  Connect Supabase Auth to load your verified Parking Operator account details and sync facility updates.
+                </p>
+              </div>
+            </div>
+
+            <div class="op-profile-grid">
+              <div class="op-profile-banner">
+                <div class="op-avatar" aria-hidden="true">OP</div>
+                <div>
+                  <span class="demo-badge" id="op-profile-auth-badge">NO ACTIVE SUPABASE SESSION</span>
+                  <h3 id="op-profile-name">Preview Parking Operator</h3>
+                  <p id="op-profile-email">Not signed in (Supabase authentication not configured)</p>
+                </div>
+              </div>
+
+              <div class="op-profile-details">
+                <h3>Operator Account Details</h3>
+                <dl class="op-profile-dl">
+                  <div>
+                    <dt>Account Role</dt>
+                    <dd>Parking Operator</dd>
+                  </div>
+                  <div>
+                    <dt>Operating City</dt>
+                    <dd>Nagpur, Maharashtra</dd>
+                  </div>
+                  <div>
+                    <dt>Managed Facilities</dt>
+                    <dd id="op-profile-facility-count">0 sample facilities</dd>
+                  </div>
+                  <div>
+                    <dt>Backend Status</dt>
+                    <dd id="op-profile-backend-status">Awaiting Supabase configuration</dd>
+                  </div>
+                </dl>
+
+                <div class="op-profile-actions">
+                  <a href="login.html?role=operator" class="btn btn-primary btn-sm">Operator Login Page</a>
+                  <a href="index.html" class="btn btn-outline-dark btn-sm">View Public Homepage</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Add / Edit Facility Modal -->
+  <div class="modal-backdrop hidden" id="facility-editor-modal" role="dialog" aria-modal="true" aria-labelledby="facility-editor-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="demo-badge">FACILITY MANAGEMENT</span>
+          <h3 id="facility-editor-title">Add Parking Facility</h3>
+        </div>
+        <button type="button" class="modal-close" id="close-facility-editor" aria-label="Close facility modal">
+          &times;
+        </button>
+      </div>
+
+      <form id="facility-editor-form" class="modal-body" novalidate>
+        <input type="hidden" id="editor-facility-id" value="" />
+
+        <div class="form-group">
+          <label for="editor-name">Facility Name</label>
+          <input
+            type="text"
+            id="editor-name"
+            placeholder="e.g. Sitabuldi Main Market Multi-Level Lot"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="editor-address">Facility Address</label>
+          <input
+            type="text"
+            id="editor-address"
+            placeholder="e.g. Variety Square, Sitabuldi, Nagpur"
+            required
+          />
+        </div>
+
+        <div class="op-modal-row">
+          <div class="form-group">
+            <label for="editor-capacity">Total Capacity (Spaces)</label>
+            <input type="number" id="editor-capacity" min="1" step="1" placeholder="e.g. 120" required />
+          </div>
+
+          <div class="form-group">
+            <label for="editor-status">Operating Status</label>
+            <select id="editor-status" required>
+              <option value="Open">Open</option>
+              <option value="Closed">Closed</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="op-modal-row">
+          <div class="form-group">
+            <label for="editor-car-charge">4-Wheeler Charge (₹/hr)</label>
+            <input type="number" id="editor-car-charge" min="0" step="1" placeholder="e.g. 30" required />
+          </div>
+
+          <div class="form-group">
+            <label for="editor-bike-charge">2-Wheeler Charge (₹/hr)</label>
+            <input type="number" id="editor-bike-charge" min="0" step="1" placeholder="e.g. 15" required />
+          </div>
+        </div>
+
+        <p class="form-error-text hidden" id="editor-error" role="alert"></p>
+
+        <div class="modal-footer modal-footer-tight">
+          <button type="button" class="btn btn-outline-dark" id="cancel-facility-editor">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="save-facility-btn">Save Facility</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Review Driver Report Modal -->
+  <div class="modal-backdrop hidden" id="review-report-modal" role="dialog" aria-modal="true" aria-labelledby="review-report-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="demo-badge">ADVISORY REPORT REVIEW</span>
+          <h3 id="review-report-title">Driver Report Details</h3>
+          <p class="modal-subtitle" id="review-report-facility"></p>
+        </div>
+        <button type="button" class="modal-close" id="close-review-modal" aria-label="Close report review modal">
+          &times;
+        </button>
+      </div>
+
+      <div class="modal-body" id="review-report-body">
+        <!-- Populated dynamically -->
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline-dark" id="cancel-review-modal">Close</button>
+        <button type="button" class="btn btn-primary" id="confirm-mark-reviewed-btn">
+          Mark as Reviewed
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Feedback -->
+  <div class="op-toast hidden" id="op-toast" role="status" aria-live="polite"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/operator-dashboard.js"></script>
+</body>
+</html>

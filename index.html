@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="SmartPark Nagpur helps drivers discover nearby parking facilities across Nagpur, check reported availability, view hourly charges, and navigate effortlessly."
+  />
+  <title>SmartPark Nagpur — Find Your Parking. Save Your Time.</title>
+
+  <!-- Clean, modern typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Skip link for keyboard accessibility -->
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- 1. Navigation Bar -->
+  <header class="site-header" id="site-header">
+    <div class="container nav-container">
+      <a href="#home" class="brand" aria-label="SmartPark Nagpur Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="28" height="28" rx="8" fill="#10B981" />
+            <path
+              d="M9.5 21V7.5H15.2C18.1 7.5 19.9 9.2 19.9 11.8C19.9 14.4 18.1 16.1 15.2 16.1H12.3V21H9.5ZM12.3 13.7H14.9C16.3 13.7 17.1 13 17.1 11.8C17.1 10.6 16.3 9.9 14.9 9.9H12.3V13.7Z"
+              fill="#0A192F"
+            />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>SmartPark</strong>
+          <small>Nagpur</small>
+        </span>
+      </a>
+
+      <button
+        type="button"
+        class="nav-toggle"
+        id="nav-toggle"
+        aria-controls="primary-nav"
+        aria-expanded="false"
+        aria-label="Toggle navigation menu"
+      >
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+
+      <nav class="primary-nav" id="primary-nav" aria-label="Primary Navigation">
+        <ul class="nav-list">
+          <li><a href="#home" class="nav-link active">Home</a></li>
+          <li><a href="#about" class="nav-link">About</a></li>
+          <li><a href="#how-it-works" class="nav-link">How It Works</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+        <div class="nav-actions">
+          <a href="login.html" class="btn btn-outline-light btn-sm" id="nav-login-link">
+            Login
+          </a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- 2. Hero Section + 3. Location Search Interface -->
+    <section class="hero-section" id="home">
+      <div class="hero-bg-grid" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-pill">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>Smart Mobility Initiative • Nagpur City</span>
+          </div>
+
+          <h1 class="hero-title">Find Your Parking. Save Your Time.</h1>
+
+          <p class="hero-subtitle">
+            Discover verified parking hubs across Nagpur, inspect reported slot availability,
+            compare transparent hourly tariffs, and launch turn-by-turn navigation before you leave.
+          </p>
+
+          <!-- 3. Location Search Interface -->
+          <form class="search-card" id="parking-search-form" role="search" aria-label="Search parking in Nagpur">
+            <div class="search-input-group">
+              <label for="location-input" class="sr-only">Search area or landmark in Nagpur</label>
+              <span class="search-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="11" cy="11" r="8" />
+                  <path d="m21 21-4.3-4.3" />
+                </svg>
+              </span>
+              <input
+                type="text"
+                id="location-input"
+                name="location"
+                placeholder="Search Sitabuldi, Dharampeth, MIHAN, Railway Station..."
+                autocomplete="off"
+              />
+            </div>
+
+            <div class="search-select-group">
+              <label for="vehicle-select" class="sr-only">Vehicle type</label>
+              <select id="vehicle-select" name="vehicle">
+                <option value="all">All Vehicles</option>
+                <option value="car">4-Wheeler (Car)</option>
+                <option value="bike">2-Wheeler (Bike)</option>
+              </select>
+            </div>
+
+            <button type="submit" class="btn btn-primary search-submit-btn">
+              Search Parking
+            </button>
+          </form>
+
+          <!-- Quick Locality Chips -->
+          <div class="quick-filters" aria-label="Popular Nagpur parking areas">
+            <span class="quick-label">Popular hubs:</span>
+            <button type="button" class="chip active" data-area="all">All Nagpur</button>
+            <button type="button" class="chip" data-area="Sitabuldi">Sitabuldi</button>
+            <button type="button" class="chip" data-area="Dharampeth">Dharampeth</button>
+            <button type="button" class="chip" data-area="MIHAN">MIHAN</button>
+            <button type="button" class="chip" data-area="Zero Mile">Zero Mile</button>
+            <button type="button" class="chip" data-area="Railway Station">Station East</button>
+          </div>
+
+          <div class="hero-metrics">
+            <div class="metric-item">
+              <strong>7+ Zones</strong>
+              <span>Key Nagpur Corridors</span>
+            </div>
+            <div class="metric-divider" aria-hidden="true"></div>
+            <div class="metric-item">
+              <strong>Transparent ₹</strong>
+              <span>2W &amp; 4W Hourly Tariffs</span>
+            </div>
+            <div class="metric-divider" aria-hidden="true"></div>
+            <div class="metric-item">
+              <strong>Demo Preview</strong>
+              <span>Sample Reported Data</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Visual Smart-City Summary Card -->
+        <aside class="hero-visual" aria-label="Sample Nagpur Parking Snapshot">
+          <div class="snapshot-card">
+            <div class="snapshot-header">
+              <div>
+                <span class="demo-badge">DEMO PREVIEW DATA</span>
+                <h2>Nagpur City Parking Snapshot</h2>
+              </div>
+              <span class="snapshot-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                </svg>
+              </span>
+            </div>
+
+            <div class="snapshot-stats" id="hero-snapshot-stats">
+              <div class="stat-box">
+                <span class="stat-label">Sample Hubs Listed</span>
+                <strong class="stat-value" id="stat-total-hubs">7</strong>
+              </div>
+              <div class="stat-box stat-box-accent">
+                <span class="stat-label">Sample Open Slots</span>
+                <strong class="stat-value" id="stat-open-slots">289</strong>
+              </div>
+            </div>
+
+            <div class="snapshot-list" id="hero-featured-list">
+              <!-- Populated dynamically from js/data.js -->
+            </div>
+
+            <div class="snapshot-footer">
+              <p>
+                * Figures shown are illustrative demo samples for UI preview, not live sensor feeds.
+              </p>
+              <a href="#availability-preview" class="text-link">
+                Explore all sample zones &rarr;
+              </a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 4. Attractive Parking Availability Preview -->
+    <section class="section preview-section" id="availability-preview">
+      <div class="container">
+        <div class="section-header section-header-split">
+          <div>
+            <span class="section-eyebrow">Availability Preview</span>
+            <h2 class="section-title">Reported Parking Across Nagpur</h2>
+            <p class="section-subtitle">
+              Browse sample parking hubs, check reported capacity, compare hourly charges, and preview
+              navigation routes.
+            </p>
+          </div>
+          <div class="demo-notice-pill" role="note">
+            <span class="notice-dot" aria-hidden="true"></span>
+            <span>Sample Demo Data Only — Not Real-Time Sensors</span>
+          </div>
+        </div>
+
+        <!-- Filter & Sort Bar -->
+        <div class="toolbar">
+          <div class="filter-pills" role="group" aria-label="Filter by availability status">
+            <button type="button" class="filter-pill active" data-status="all">All Locations</button>
+            <button type="button" class="filter-pill" data-status="Available">Available</button>
+            <button type="button" class="filter-pill" data-status="Limited">Filling Fast</button>
+            <button type="button" class="filter-pill" data-status="Full">Full</button>
+          </div>
+
+          <div class="toolbar-right">
+            <span class="results-count" id="results-count">Showing 7 sample locations</span>
+            <button type="button" class="btn btn-ghost btn-sm" id="reset-filters-btn">
+              Reset Filters
+            </button>
+          </div>
+        </div>
+
+        <!-- Dynamic Grid of Parking Cards -->
+        <div class="parking-grid" id="parking-grid" aria-live="polite">
+          <!-- Cards rendered by js/app.js -->
+        </div>
+
+        <!-- Empty Search State -->
+        <div class="empty-state hidden" id="empty-state">
+          <div class="empty-icon" aria-hidden="true">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.3-4.3" />
+            </svg>
+          </div>
+          <h3>No matching parking hubs found</h3>
+          <p>
+            Try searching for another Nagpur locality like Sitabuldi, Dharampeth, MIHAN, or reset your
+            filters.
+          </p>
+          <button type="button" class="btn btn-primary" id="empty-reset-btn">
+            Show All Sample Hubs
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. About SmartPark Section -->
+    <section class="section about-section" id="about">
+      <div class="container about-grid">
+        <div class="about-visual">
+          <div class="about-card-stack">
+            <div class="about-highlight-card">
+              <span class="card-tag">Urban Congestion Relief</span>
+              <h3>Designed for Nagpur's Growing Corridors</h3>
+              <p>
+                From busy commercial hubs like Sitabuldi and Dharampeth to transit gateways around
+                Nagpur Junction and Zero Mile Metro, drivers waste critical fuel and time circling
+                for a spot.
+              </p>
+              <ul class="check-list">
+                <li>Reduces last-mile cruising and roadside bottlenecks</li>
+                <li>Brings clarity to municipal, metro, and commercial parking fees</li>
+                <li>Supports structured reporting for parking operators and commuters</li>
+              </ul>
+            </div>
+
+            <div class="about-mini-grid">
+              <div class="mini-stat-card">
+                <strong>2W &amp; 4W</strong>
+                <span>Separate fee &amp; slot visibility</span>
+              </div>
+              <div class="mini-stat-card">
+                <strong>Zero Guesswork</strong>
+                <span>Clear landmark &amp; gate info</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="about-content">
+          <span class="section-eyebrow">About SmartPark Nagpur</span>
+          <h2 class="section-title">Smarter Urban Mobility for the Orange City</h2>
+          <p class="about-lead">
+            SmartPark Nagpur is a smart-city civic mobility concept built to organize how drivers
+            discover, evaluate, and reach authorized parking facilities across Nagpur.
+          </p>
+          <p class="about-body">
+            Rather than relying on guesswork or roadside signage, SmartPark centralizes facility
+            locations, reported slot availability, operating hours, and transparent hourly rates in one
+            clean interface. For this prototype homepage, all availability counts are presented as
+            realistic sample data to demonstrate the commuter experience.
+          </p>
+
+          <div class="about-actions">
+            <a href="#features" class="btn btn-primary">Explore Core Features</a>
+            <a href="#how-it-works" class="btn btn-outline-dark">See How It Works</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Three Feature Cards -->
+    <section class="section features-section" id="features">
+      <div class="container">
+        <div class="section-header centered">
+          <span class="section-eyebrow">Core Capabilities</span>
+          <h2 class="section-title">Built Around Every Commuter Decision</h2>
+          <p class="section-subtitle">
+            Three focused pillars that help Nagpur drivers move from search to parked in minutes.
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+            </div>
+            <h3>Discover Parking</h3>
+            <p>
+              Search parking zones near Nagpur markets, metro stations, hospitals, and business parks
+              with clear landmark references and vehicle-type filters.
+            </p>
+            <a href="#home" class="feature-link">Search Nagpur hubs &rarr;</a>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="4" width="18" height="16" rx="2" />
+                <path d="M7 8h10" />
+                <path d="M7 12h6" />
+                <path d="M7 16h4" />
+              </svg>
+            </div>
+            <h3>Check Availability</h3>
+            <p>
+              View reported open slots, total bay capacity, and hourly 2-wheeler or 4-wheeler rates
+              upfront using clearly marked sample preview indicators.
+            </p>
+            <a href="#availability-preview" class="feature-link">View availability preview &rarr;</a>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="3 11 22 2 13 21 11 13 3 11" />
+              </svg>
+            </div>
+            <h3>Easy Navigation</h3>
+            <p>
+              Get direct entry-gate instructions, approximate distance, and one-click map directions
+              to reach your chosen parking facility smoothly.
+            </p>
+            <a href="#availability-preview" class="feature-link">Preview navigation &rarr;</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. How It Works Section -->
+    <section class="section how-section" id="how-it-works">
+      <div class="container">
+        <div class="section-header centered">
+          <span class="section-eyebrow">Workflow</span>
+          <h2 class="section-title">How SmartPark Nagpur Works</h2>
+          <p class="section-subtitle">
+            A streamlined four-step experience designed for everyday drivers and city commuters.
+          </p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <span class="step-number">01</span>
+            <h3>Enter Destination</h3>
+            <p>
+              Type your Nagpur destination or pick a popular corridor such as Sitabuldi, Dharampeth,
+              or MIHAN.
+            </p>
+          </div>
+
+          <div class="step-card">
+            <span class="step-number">02</span>
+            <h3>Compare Nearby Hubs</h3>
+            <p>
+              Review reported slot counts, 2W/4W tariffs, and facility amenities like EV bays or
+              covered shelter.
+            </p>
+          </div>
+
+          <div class="step-card">
+            <span class="step-number">03</span>
+            <h3>Select &amp; Navigate</h3>
+            <p>
+              Check entry-gate details and launch map directions directly to the parking facility
+              entrance.
+            </p>
+          </div>
+
+          <div class="step-card">
+            <span class="step-number">04</span>
+            <h3>Park Without Stress</h3>
+            <p>
+              Arrive with clear expectations on pricing and availability, cutting down curbside
+              circling.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section (Linked from Navigation Bar) -->
+    <section class="section contact-section" id="contact">
+      <div class="container contact-grid">
+        <div class="contact-info">
+          <span class="section-eyebrow">Get In Touch</span>
+          <h2 class="section-title">Connect With the SmartPark Nagpur Team</h2>
+          <p class="section-subtitle">
+            Have feedback on Nagpur parking zones, civic partnerships, or upcoming driver and
+            operator dashboards? Reach out below.
+          </p>
+
+          <div class="contact-cards">
+            <div class="contact-item">
+              <span class="contact-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg>
+              </span>
+              <div>
+                <strong>Project Location</strong>
+                <span>Nagpur, Maharashtra (Smart City Prototype)</span>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <span class="contact-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect width="20" height="16" x="2" y="4" rx="2" />
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                </svg>
+              </span>
+              <div>
+                <strong>Project Inquiry</strong>
+                <span>hello@smartparknagpur.demo</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <form class="contact-form" id="contact-form" novalidate>
+          <h3>Send a Message</h3>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="contact-name">Full Name</label>
+              <input type="text" id="contact-name" name="name" placeholder="e.g. Aarav Deshmukh" required />
+            </div>
+            <div class="form-group">
+              <label for="contact-email">Email Address</label>
+              <input type="email" id="contact-email" name="email" placeholder="you@example.com" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="contact-topic">Inquiry Topic</label>
+            <select id="contact-topic" name="topic">
+              <option value="commuter">Commuter Feedback</option>
+              <option value="operator">Parking Facility Listing</option>
+              <option value="hackathon">Hackathon / Civic Collaboration</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="contact-message">Message</label>
+            <textarea
+              id="contact-message"
+              name="message"
+              rows="4"
+              placeholder="Share your message or suggest a Nagpur parking location..."
+              required
+            ></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full">Submit Feedback</button>
+          <p class="form-feedback hidden" id="contact-feedback" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- 8. Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#home" class="brand brand-footer">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="28" height="28" rx="8" fill="#10B981" />
+              <path
+                d="M9.5 21V7.5H15.2C18.1 7.5 19.9 9.2 19.9 11.8C19.9 14.4 18.1 16.1 15.2 16.1H12.3V21H9.5ZM12.3 13.7H14.9C16.3 13.7 17.1 13 17.1 11.8C17.1 10.6 16.3 9.9 14.9 9.9H12.3V13.7Z"
+                fill="#0A192F"
+              />
+            </svg>
+          </span>
+          <span class="brand-text">
+            <strong>SmartPark</strong>
+            <small>Nagpur</small>
+          </span>
+        </a>
+        <p class="footer-desc">
+          A smart-city parking discovery concept built to help Nagpur commuters locate nearby
+          parking, review transparent rates, and navigate with ease.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#availability-preview">Availability Preview</a></li>
+          <li><a href="#about">About SmartPark</a></li>
+          <li><a href="#how-it-works">How It Works</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Nagpur Zones (Demo)</h4>
+        <ul>
+          <li><a href="#availability-preview" data-footer-area="Sitabuldi">Sitabuldi Market</a></li>
+          <li><a href="#availability-preview" data-footer-area="Dharampeth">Dharampeth Plaza</a></li>
+          <li><a href="#availability-preview" data-footer-area="MIHAN">MIHAN SEZ Hub</a></li>
+          <li><a href="#availability-preview" data-footer-area="Zero Mile">Zero Mile Metro</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Prototype Notice</h4>
+        <p class="footer-note">
+          All slot counts, rates, and facility statuses displayed on this homepage are sample demo
+          data for visualization purposes. No live IoT sensor integration or authentication backend
+          is connected yet.
+        </p>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; <span id="current-year">2026</span> SmartPark Nagpur. Smart City Mobility Concept.</p>
+      <p>Built with HTML, CSS &amp; Vanilla JavaScript</p>
+    </div>
+  </footer>
+
+  <!-- Facility Details & Navigation Modal -->
+  <div class="modal-backdrop hidden" id="facility-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="demo-badge">SAMPLE DEMO DATA</span>
+          <h3 id="modal-title">Parking Facility</h3>
+          <p class="modal-subtitle" id="modal-subtitle"></p>
+        </div>
+        <button type="button" class="modal-close" id="close-facility-modal" aria-label="Close modal">
+          &times;
+        </button>
+      </div>
+
+      <div class="modal-body" id="modal-body">
+        <!-- Populated dynamically by js/app.js -->
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline-dark" id="modal-secondary-close">Close</button>
+        <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary" id="modal-maps-link">
+          Open in Google Maps
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

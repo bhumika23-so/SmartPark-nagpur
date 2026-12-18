@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="SmartPark Nagpur Profile — View and manage your Driver or Parking Operator account details."
+  />
+  <title>Profile — SmartPark Nagpur</title>
+
+  <!-- Match Existing Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/profile.css" />
+</head>
+<body class="profile-body">
+  <a class="skip-link" href="#profile-main">Skip to profile content</a>
+
+  <div class="profile-shell">
+    <!-- Consistent Sidebar Navigation -->
+    <aside class="profile-sidebar" id="profile-sidebar" aria-label="Account Navigation">
+      <div class="profile-sidebar-top">
+        <a href="index.html" class="brand" aria-label="SmartPark Nagpur Homepage">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="28" height="28" rx="8" fill="#10B981" />
+              <path
+                d="M9.5 21V7.5H15.2C18.1 7.5 19.9 9.2 19.9 11.8C19.9 14.4 18.1 16.1 15.2 16.1H12.3V21H9.5ZM12.3 13.7H14.9C16.3 13.7 17.1 13 17.1 11.8C17.1 10.6 16.3 9.9 14.9 9.9H12.3V13.7Z"
+                fill="#0A192F"
+              />
+            </svg>
+          </span>
+          <span class="brand-text">
+            <strong>SmartPark</strong>
+            <small id="sidebar-role-subtitle">Account Portal</small>
+          </span>
+        </a>
+
+        <button
+          type="button"
+          class="profile-sidebar-close"
+          id="profile-sidebar-close"
+          aria-label="Close sidebar navigation"
+        >
+          &times;
+        </button>
+      </div>
+
+      <nav class="profile-sidebar-nav" aria-label="Profile Navigation">
+        <!-- Redirects according to account type (driver-dashboard.html or operator-dashboard.html) -->
+        <a href="driver-dashboard.html" class="profile-nav-link" id="nav-dashboard-link">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="9" rx="1" />
+            <rect x="14" y="3" width="7" height="5" rx="1" />
+            <rect x="14" y="12" width="7" height="9" rx="1" />
+            <rect x="3" y="16" width="7" height="5" rx="1" />
+          </svg>
+          <span>Dashboard</span>
+        </a>
+
+        <a href="profile.html" class="profile-nav-link active" aria-current="page">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+            <circle cx="12" cy="7" r="4" />
+          </svg>
+          <span>Profile</span>
+        </a>
+      </nav>
+
+      <div class="profile-sidebar-footer">
+        <a href="index.html" class="profile-home-link">&larr; Public Homepage</a>
+
+        <button type="button" class="profile-logout-btn" id="profile-logout-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+            <polyline points="16 17 21 12 16 7" />
+            <line x1="21" y1="12" x2="9" y2="12" />
+          </svg>
+          <span>Logout</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Mobile Drawer Backdrop -->
+    <div class="profile-backdrop hidden" id="profile-backdrop"></div>
+
+    <!-- Main Workspace -->
+    <div class="profile-workspace">
+      <header class="profile-topbar">
+        <div class="profile-topbar-left">
+          <button
+            type="button"
+            class="profile-mobile-menu-btn"
+            id="profile-mobile-menu-btn"
+            aria-label="Open navigation menu"
+            aria-controls="profile-sidebar"
+            aria-expanded="false"
+          >
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+          </button>
+
+          <div>
+            <h1 class="profile-page-title">Account Profile</h1>
+            <p class="profile-page-subtitle">
+              Manage your SmartPark Nagpur account information and security preferences.
+            </p>
+          </div>
+        </div>
+
+        <div class="profile-topbar-pills">
+          <span class="demo-notice-pill">
+            <span class="notice-dot" aria-hidden="true"></span>
+            Sample Profile Data (Preview Mode)
+          </span>
+
+          <!-- Demo Role Preview Toggle (Hidden automatically when real Supabase session is active) -->
+          <div class="preview-role-switch" id="preview-role-switch" role="group" aria-label="Preview account type">
+            <button type="button" class="preview-role-btn active" data-preview-role="driver">
+              Driver View
+            </button>
+            <button type="button" class="preview-role-btn" data-preview-role="operator">
+              Operator View
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main class="profile-main" id="profile-main">
+        <!-- Profile Overview Banner -->
+        <section class="profile-hero-card" aria-label="Profile Summary">
+          <div class="profile-hero-identity">
+            <div class="profile-avatar-lg" id="profile-avatar-initials" aria-hidden="true">AD</div>
+            <div>
+              <div class="profile-hero-badges">
+                <span class="demo-badge" id="profile-data-badge">SAMPLE PROFILE DATA</span>
+                <span class="role-pill" id="profile-role-badge">Driver</span>
+              </div>
+              <h2 id="summary-full-name">Aarav Deshmukh</h2>
+              <p id="summary-email">aarav.deshmukh@smartpark.demo</p>
+            </div>
+          </div>
+
+          <div class="profile-hero-actions">
+            <a href="driver-dashboard.html" class="btn btn-outline-light btn-sm" id="hero-dashboard-btn">
+              Go to Driver Dashboard
+            </a>
+            <button type="button" class="btn btn-primary btn-sm" id="edit-profile-btn">
+              Edit Profile
+            </button>
+          </div>
+        </section>
+
+        <div class="profile-content-grid">
+          <!-- 1 & 2 & 3. Profile Details + Edit Form -->
+          <section class="profile-panel" aria-labelledby="profile-info-heading">
+            <div class="panel-top-row">
+              <div>
+                <span class="section-eyebrow">Personal &amp; Account Details</span>
+                <h2 id="profile-info-heading">Profile Information</h2>
+              </div>
+              <span class="mode-indicator" id="edit-mode-indicator">Read-Only View</span>
+            </div>
+
+            <form id="profile-form" novalidate>
+              <div class="form-grid-two">
+                <div class="form-group">
+                  <label for="profile-full-name">Full Name</label>
+                  <input
+                    type="text"
+                    id="profile-full-name"
+                    name="fullName"
+                    readonly
+                    required
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label for="profile-account-type">Account Type</label>
+                  <input
+                    type="text"
+                    id="profile-account-type"
+                    name="accountType"
+                    readonly
+                    disabled
+                  />
+                </div>
+              </div>
+
+              <div class="form-grid-two">
+                <div class="form-group">
+                  <label for="profile-email">Email Address</label>
+                  <input
+                    type="email"
+                    id="profile-email"
+                    name="email"
+                    readonly
+                    required
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label for="profile-mobile">Mobile Number</label>
+                  <input
+                    type="tel"
+                    id="profile-mobile"
+                    name="mobile"
+                    readonly
+                    required
+                  />
+                </div>
+              </div>
+
+              <!-- 3. Operator-Only Fields (Strictly Hidden & Disabled for Drivers) -->
+              <div class="operator-only-section hidden" id="operator-only-section">
+                <div class="operator-only-header">
+                  <span>Operator Parking Facility Information</span>
+                </div>
+
+                <div class="form-group">
+                  <label for="operator-facility-name">Parking Facility Name</label>
+                  <input
+                    type="text"
+                    id="operator-facility-name"
+                    name="facilityName"
+                    readonly
+                    disabled
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label for="operator-facility-address">Facility Address</label>
+                  <input
+                    type="text"
+                    id="operator-facility-address"
+                    name="facilityAddress"
+                    readonly
+                    disabled
+                  />
+                </div>
+              </div>
+
+              <div class="form-feedback hidden" id="profile-form-feedback" role="status" aria-live="polite"></div>
+
+              <div class="edit-actions-row hidden" id="profile-edit-actions">
+                <button type="submit" class="btn btn-primary" id="save-profile-btn">
+                  Save Changes
+                </button>
+                <button type="button" class="btn btn-outline-dark" id="cancel-profile-btn">
+                  Cancel
+                </button>
+              </div>
+            </form>
+          </section>
+
+          <!-- 2. Change Password Section (Prepared for Supabase Integration) -->
+          <section class="profile-panel" aria-labelledby="password-heading">
+            <div class="panel-top-row">
+              <div>
+                <span class="section-eyebrow">Security</span>
+                <h2 id="password-heading">Change Password</h2>
+              </div>
+              <span class="demo-badge">SUPABASE READY</span>
+            </div>
+
+            <p class="security-note">
+              Password updates will connect directly to Supabase Auth (<code>auth.updateUser</code>).
+              No passwords are ever stored in <code>localStorage</code>.
+            </p>
+
+            <form id="password-form" novalidate>
+              <div class="form-group">
+                <label for="current-password">Current Password</label>
+                <div class="password-field">
+                  <input
+                    type="password"
+                    id="current-password"
+                    name="currentPassword"
+                    placeholder="Enter current password"
+                    autocomplete="current-password"
+                    required
+                  />
+                  <button
+                    type="button"
+                    class="toggle-password-btn js-toggle-pw"
+                    data-target="current-password"
+                    aria-label="Show current password"
+                    aria-pressed="false"
+                  >
+                    Show
+                  </button>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="new-password">New Password</label>
+                <div class="password-field">
+                  <input
+                    type="password"
+                    id="new-password"
+                    name="newPassword"
+                    placeholder="Minimum 6 characters"
+                    autocomplete="new-password"
+                    minlength="6"
+                    required
+                  />
+                  <button
+                    type="button"
+                    class="toggle-password-btn js-toggle-pw"
+                    data-target="new-password"
+                    aria-label="Show new password"
+                    aria-pressed="false"
+                  >
+                    Show
+                  </button>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="confirm-new-password">Confirm New Password</label>
+                <div class="password-field">
+                  <input
+                    type="password"
+                    id="confirm-new-password"
+                    name="confirmNewPassword"
+                    placeholder="Re-enter new password"
+                    autocomplete="new-password"
+                    minlength="6"
+                    required
+                  />
+                  <button
+                    type="button"
+                    class="toggle-password-btn js-toggle-pw"
+                    data-target="confirm-new-password"
+                    aria-label="Show confirm new password"
+                    aria-pressed="false"
+                  >
+                    Show
+                  </button>
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-full" id="update-password-btn">
+                Update Password
+              </button>
+
+              <div class="form-feedback hidden" id="password-feedback" role="status" aria-live="polite"></div>
+            </form>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/profile.js"></script>
+</body>
+</html>

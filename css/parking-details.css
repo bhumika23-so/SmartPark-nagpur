@@ -1,0 +1,512 @@
+/* ==========================================================================
+   SmartPark Nagpur — Parking Details Page Styles
+   Palette: Deep Navy (#0A192F), Slate White (#F8FAFC), Emerald (#10B981)
+   ========================================================================== */
+
+.details-body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-light);
+  color: var(--slate-700);
+}
+
+/* Header */
+.details-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  height: var(--header-height);
+  background: rgba(10, 25, 47, 0.96);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.details-header-inner {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.details-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.header-nav-link {
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 8px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: all var(--transition);
+}
+
+.header-nav-link:hover {
+  color: var(--emerald-400);
+  border-color: var(--emerald-400);
+  background: rgba(16, 185, 129, 0.08);
+}
+
+/* Main Layout */
+.details-main {
+  flex: 1;
+  padding: 32px 0 64px;
+}
+
+/* Facility Hero Banner */
+.facility-hero-card {
+  background: linear-gradient(145deg, var(--navy-950) 0%, var(--navy-900) 60%, var(--navy-800) 100%);
+  color: var(--white);
+  border-radius: var(--radius-xl);
+  padding: 30px;
+  box-shadow: var(--shadow-lg);
+  margin-bottom: 24px;
+}
+
+.facility-hero-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.hero-badges-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.hero-badges-row .demo-badge {
+  margin-bottom: 0;
+}
+
+.type-pill {
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+
+.facility-title {
+  color: var(--white);
+  font-size: clamp(1.65rem, 3vw, 2.35rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-bottom: 8px;
+}
+
+.facility-address {
+  color: rgba(226, 232, 240, 0.85);
+  font-size: 0.98rem;
+  max-width: 680px;
+}
+
+.hero-cta-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.sample-notice-bar {
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  font-size: 0.83rem;
+  color: rgba(226, 232, 240, 0.82);
+}
+
+#last-updated-display {
+  color: var(--emerald-400);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Availability Metrics Grid */
+.availability-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 20px;
+}
+
+.detail-kpi-card {
+  background: var(--white);
+  border: 1px solid var(--slate-200);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  box-shadow: var(--shadow-sm);
+}
+
+.detail-kpi-emerald {
+  background: linear-gradient(135deg, var(--emerald-50), var(--white));
+  border-color: rgba(16, 185, 129, 0.45);
+}
+
+.detail-kpi-label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--slate-500);
+  margin-bottom: 8px;
+}
+
+.detail-kpi-value {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 1.9rem;
+  color: var(--navy-900);
+  line-height: 1.1;
+  margin-bottom: 6px;
+}
+
+.detail-kpi-emerald .detail-kpi-value {
+  color: var(--emerald-600);
+}
+
+.detail-kpi-charges {
+  font-size: 1.25rem;
+  padding-top: 6px;
+}
+
+.detail-kpi-sub {
+  font-size: 0.78rem;
+  color: var(--slate-500);
+}
+
+/* Occupancy Progress Banner */
+.occupancy-banner-card {
+  background: var(--white);
+  border: 1px solid var(--slate-200);
+  border-radius: var(--radius-md);
+  padding: 20px 24px;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 24px;
+}
+
+.occupancy-banner-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.occupancy-banner-head h2 {
+  font-size: 1.06rem;
+}
+
+.occupancy-banner-head p {
+  font-size: 0.88rem;
+  color: var(--slate-600);
+  margin-top: 3px;
+}
+
+.discovery-pill {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--emerald-50);
+  border: 1px solid rgba(5, 150, 105, 0.25);
+  color: var(--emerald-600);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+/* Two-Column Facility Info & Map */
+.details-two-col {
+  display: grid;
+  grid-template-columns: 0.96fr 1.04fr;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.info-card,
+.map-card,
+.report-card,
+.not-found-card {
+  background: var(--white);
+  border: 1px solid var(--slate-200);
+  border-radius: var(--radius-lg);
+  padding: 26px;
+  box-shadow: var(--shadow-sm);
+}
+
+.info-card h2,
+.map-card h2,
+.report-card h2 {
+  font-size: 1.35rem;
+  margin-bottom: 18px;
+}
+
+.specs-list {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.spec-row {
+  display: grid;
+  grid-template-columns: 165px 1fr;
+  gap: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--slate-100);
+  font-size: 0.92rem;
+}
+
+.spec-row dt {
+  font-weight: 600;
+  color: var(--slate-500);
+}
+
+.spec-row dd {
+  margin: 0;
+  font-weight: 600;
+  color: var(--navy-900);
+}
+
+.amenities-wrap {
+  margin-top: 20px;
+}
+
+.amenities-wrap h3 {
+  font-size: 0.96rem;
+  margin-bottom: 10px;
+}
+
+.sample-switcher {
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px dashed var(--slate-300);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sample-switcher label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--slate-600);
+}
+
+.sample-switcher select {
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--slate-300);
+  background: var(--bg-light);
+  color: var(--navy-900);
+  font-weight: 600;
+}
+
+/* Interactive Map Card */
+.map-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.map-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.coords-chip {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--navy-900);
+  background: var(--slate-100);
+  border: 1px solid var(--slate-200);
+  padding: 6px 11px;
+  border-radius: 999px;
+}
+
+.leaflet-map-container {
+  width: 100%;
+  height: 360px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--slate-200);
+  background: var(--slate-100);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+}
+
+.map-loading-text {
+  padding: 20px;
+  text-align: center;
+  color: var(--slate-600);
+  font-size: 0.9rem;
+}
+
+.map-card-footer {
+  margin-top: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.map-card-footer p {
+  font-size: 0.84rem;
+  color: var(--slate-500);
+}
+
+/* Report Section */
+.report-card-grid {
+  display: grid;
+  grid-template-columns: 0.92fr 1.08fr;
+  gap: 32px;
+  align-items: start;
+}
+
+.report-lead {
+  color: var(--slate-600);
+  margin-bottom: 18px;
+}
+
+.advisory-policy-box {
+  background: var(--emerald-50);
+  border: 1px solid rgba(5, 150, 105, 0.25);
+  border-left: 4px solid var(--emerald-500);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  font-size: 0.88rem;
+  color: var(--navy-900);
+}
+
+.advisory-policy-box p {
+  margin-top: 6px;
+}
+
+.report-form-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.report-feedback {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.report-feedback.success {
+  background: var(--emerald-100);
+  color: #065f46;
+}
+
+.report-feedback.error {
+  background: var(--rose-100);
+  color: #9f1239;
+}
+
+/* Not Found Card */
+.not-found-card {
+  text-align: center;
+  padding: 48px 24px;
+}
+
+.not-found-card h1 {
+  font-size: 1.7rem;
+  margin: 10px 0;
+}
+
+.not-found-card p {
+  color: var(--slate-600);
+  max-width: 500px;
+  margin: 0 auto 22px;
+}
+
+.not-found-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* Footer */
+.details-footer {
+  background: var(--navy-950);
+  color: rgba(226, 232, 240, 0.78);
+  padding: 20px 0;
+  font-size: 0.84rem;
+}
+
+.details-footer-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.details-footer-links {
+  display: flex;
+  gap: 18px;
+}
+
+.details-footer-links a:hover {
+  color: var(--emerald-400);
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .availability-metrics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .details-two-col,
+  .report-card-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 680px) {
+  .details-header {
+    height: auto;
+    padding-block: 12px;
+  }
+
+  .details-header-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .availability-metrics-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .spec-row {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+
+  .leaflet-map-container {
+    height: 290px;
+  }
+}

@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="SmartPark Nagpur Driver Dashboard — Discover nearby parking facilities, compare charges, view on map, and report availability updates."
+  />
+  <title>Driver Dashboard — SmartPark Nagpur</title>
+
+  <!-- Match Homepage & Auth Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/driver-dashboard.css" />
+</head>
+<body class="dashboard-body">
+  <a class="skip-link" href="#dashboard-main">Skip to dashboard content</a>
+
+  <div class="dashboard-shell">
+    <!-- Sidebar Navigation -->
+    <aside class="dashboard-sidebar" id="dashboard-sidebar" aria-label="Driver Navigation">
+      <div class="sidebar-top">
+        <a href="index.html" class="brand" aria-label="SmartPark Nagpur Homepage">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="28" height="28" rx="8" fill="#10B981" />
+              <path
+                d="M9.5 21V7.5H15.2C18.1 7.5 19.9 9.2 19.9 11.8C19.9 14.4 18.1 16.1 15.2 16.1H12.3V21H9.5ZM12.3 13.7H14.9C16.3 13.7 17.1 13 17.1 11.8C17.1 10.6 16.3 9.9 14.9 9.9H12.3V13.7Z"
+                fill="#0A192F"
+              />
+            </svg>
+          </span>
+          <span class="brand-text">
+            <strong>SmartPark</strong>
+            <small>Driver Portal</small>
+          </span>
+        </a>
+
+        <button
+          type="button"
+          class="sidebar-close-btn"
+          id="sidebar-close-btn"
+          aria-label="Close sidebar navigation"
+        >
+          &times;
+        </button>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Dashboard Sections">
+        <button type="button" class="sidebar-link active" data-view="dashboard">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="9" rx="1" />
+            <rect x="14" y="3" width="7" height="5" rx="1" />
+            <rect x="14" y="12" width="7" height="9" rx="1" />
+            <rect x="3" y="16" width="7" height="5" rx="1" />
+          </svg>
+          <span>Dashboard</span>
+        </button>
+
+        <button type="button" class="sidebar-link" data-view="find-parking">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.3-4.3" />
+          </svg>
+          <span>Find Parking</span>
+        </button>
+
+        <button type="button" class="sidebar-link" data-view="my-reports">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z" />
+            <line x1="4" y1="22" x2="4" y2="15" />
+          </svg>
+          <span>My Reports</span>
+          <span class="nav-count-badge" id="reports-count-badge">0</span>
+        </button>
+
+        <button type="button" class="sidebar-link" data-view="profile">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+            <circle cx="12" cy="7" r="4" />
+          </svg>
+          <span>Profile</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="index.html" class="sidebar-home-link">
+          &larr; Public Homepage
+        </a>
+
+        <button type="button" class="sidebar-logout-btn" id="logout-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+            <polyline points="16 17 21 12 16 7" />
+            <line x1="21" y1="12" x2="9" y2="12" />
+          </svg>
+          <span>Logout</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Mobile Backdrop -->
+    <div class="sidebar-backdrop hidden" id="sidebar-backdrop"></div>
+
+    <!-- Main Workspace -->
+    <div class="dashboard-content-area">
+      <!-- Top Bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button
+            type="button"
+            class="mobile-menu-btn"
+            id="mobile-menu-btn"
+            aria-label="Open navigation menu"
+            aria-controls="dashboard-sidebar"
+            aria-expanded="false"
+          >
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+          </button>
+
+          <div>
+            <h1 class="welcome-title">Welcome to SmartPark Nagpur</h1>
+            <p class="welcome-subtitle">
+              Discover nearby parking facilities, inspect reported capacity, and navigate across Nagpur.
+            </p>
+          </div>
+        </div>
+
+        <div class="topbar-badges">
+          <span class="demo-notice-pill" title="Sample dataset preview">
+            <span class="notice-dot" aria-hidden="true"></span>
+            Operator-Reported Availability — Not Sensor-Verified
+          </span>
+          <span class="session-pill" id="supabase-session-pill">
+            Supabase Ready (Preview Mode)
+          </span>
+        </div>
+      </header>
+
+      <main class="dashboard-main" id="dashboard-main">
+        <!-- View: Dashboard Overview KPIs (Hidden when in Find Parking / My Reports / Profile) -->
+        <section class="overview-section" id="overview-section" aria-label="Parking Overview">
+          <div class="kpi-grid">
+            <article class="kpi-card">
+              <span class="kpi-label">Parking Facilities</span>
+              <strong class="kpi-value" id="kpi-total-hubs">0</strong>
+              <span class="kpi-meta">Across key Nagpur corridors</span>
+            </article>
+
+            <article class="kpi-card kpi-card-accent">
+              <span class="kpi-label">Operator-Reported Open Spaces</span>
+              <strong class="kpi-value" id="kpi-open-spaces">0</strong>
+              <span class="kpi-meta">From operator updates</span>
+            </article>
+
+            <article class="kpi-card">
+              <span class="kpi-label">Locations With Spaces</span>
+              <strong class="kpi-value" id="kpi-available-lots">0</strong>
+              <span class="kpi-meta">Reported spaces &gt; 0</span>
+            </article>
+
+            <article class="kpi-card">
+              <span class="kpi-label">My Submitted Reports</span>
+              <strong class="kpi-value" id="kpi-reports-count">0</strong>
+              <span class="kpi-meta">Current session / Supabase</span>
+            </article>
+          </div>
+        </section>
+
+        <!-- View: Discovery Explorer (Shown on Dashboard and Find Parking) -->
+        <section class="explorer-section" id="explorer-section" aria-label="Find Parking Facilities">
+          <div class="explorer-header">
+            <div>
+              <span class="section-eyebrow">Parking Discovery</span>
+              <h2 id="explorer-heading">Nearby Parking Facilities in Nagpur</h2>
+            </div>
+            <p class="discovery-note">
+              Discovery only — no slot reservation or booking required.
+            </p>
+          </div>
+
+          <!-- Search & Filter Bar -->
+          <div class="explorer-controls">
+            <div class="dashboard-search-box">
+              <span class="search-icon" aria-hidden="true">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="11" cy="11" r="8" />
+                  <path d="m21 21-4.3-4.3" />
+                </svg>
+              </span>
+              <label for="dashboard-search-input" class="sr-only">
+                Search parking by location or area in Nagpur
+              </label>
+              <input
+                type="text"
+                id="dashboard-search-input"
+                placeholder="Search by location or area (e.g. Sitabuldi, Dharampeth, MIHAN, Zero Mile)..."
+                autocomplete="off"
+              />
+              <button
+                type="button"
+                class="clear-search-btn hidden"
+                id="clear-search-btn"
+                aria-label="Clear search"
+              >
+                &times;
+              </button>
+            </div>
+
+            <div class="dashboard-filter-group" role="group" aria-label="Filter parking availability">
+              <button type="button" class="filter-pill active" data-filter="All">All</button>
+              <button type="button" class="filter-pill" data-filter="Available">Available</button>
+              <button type="button" class="filter-pill" data-filter="Full">Full</button>
+            </div>
+          </div>
+
+          <div class="results-bar">
+            <span class="results-count" id="dashboard-results-count">Loading live parking facilities...</span>
+            <span class="demo-inline-warning">
+              * Availability &amp; timestamps are sample demo data, not live IoT sensors.
+            </span>
+          </div>
+
+          <!-- Parking Cards Grid -->
+          <div class="dashboard-cards-grid" id="dashboard-parking-grid" aria-live="polite">
+            <!-- Rendered by js/driver-dashboard.js -->
+          </div>
+
+          <!-- Empty Filter State -->
+          <div class="empty-state hidden" id="dashboard-empty-state">
+            <h3>No matching parking facilities</h3>
+            <p>
+              Try searching a different Nagpur locality or reset the availability filter.
+            </p>
+            <button type="button" class="btn btn-primary" id="dashboard-reset-btn">
+              Show All Sample Facilities
+            </button>
+          </div>
+        </section>
+
+        <!-- View: My Reports -->
+        <section class="panel-section hidden" id="reports-section" aria-labelledby="reports-heading">
+          <div class="panel-header">
+            <div>
+              <span class="section-eyebrow">Community Feedback</span>
+              <h2 id="reports-heading">My Availability Reports</h2>
+              <p class="section-subtitle">
+                Reports you submit using &ldquo;Report Incorrect Availability&rdquo; appear here.
+                Once Supabase is connected, these will persist to the <code>availability_reports</code> table.
+              </p>
+            </div>
+            <button type="button" class="btn btn-outline-dark btn-sm" id="go-find-parking-btn">
+              Browse Facilities
+            </button>
+          </div>
+
+          <div class="reports-list" id="reports-list">
+            <!-- Rendered by js/driver-dashboard.js -->
+          </div>
+
+          <div class="empty-state" id="reports-empty-state">
+            <h3>No availability reports submitted yet</h3>
+            <p>
+              Spotted an outdated count? Open any parking card and click
+              <strong>Report Incorrect Availability</strong>.
+            </p>
+          </div>
+        </section>
+
+        <!-- View: Driver Profile -->
+        <section class="panel-section hidden" id="profile-section" aria-labelledby="profile-heading">
+          <div class="panel-header">
+            <div>
+              <span class="section-eyebrow">Account</span>
+              <h2 id="profile-heading">Driver Profile</h2>
+              <p class="section-subtitle">
+                Profile fields automatically populate from your Supabase authenticated session once connected.
+              </p>
+            </div>
+          </div>
+
+          <div class="profile-grid">
+            <div class="profile-card">
+              <div class="profile-avatar" aria-hidden="true">SP</div>
+              <div class="profile-meta">
+                <span class="demo-badge" id="profile-auth-badge">NO ACTIVE SUPABASE SESSION</span>
+                <h3 id="profile-name">Guest Preview Driver</h3>
+                <p id="profile-email">Not signed in (Supabase authentication not configured)</p>
+              </div>
+            </div>
+
+            <div class="profile-details-card">
+              <h3>Account Details</h3>
+              <dl class="profile-dl">
+                <div>
+                  <dt>Account Role</dt>
+                  <dd id="profile-role">Driver</dd>
+                </div>
+                <div>
+                  <dt>Mobile Number</dt>
+                  <dd id="profile-mobile">Available after Supabase sign-in</dd>
+                </div>
+                <div>
+                  <dt>Preferred City</dt>
+                  <dd>Nagpur, Maharashtra</dd>
+                </div>
+                <div>
+                  <dt>Backend Status</dt>
+                  <dd id="profile-backend-status">Awaiting Supabase configuration</dd>
+                </div>
+              </dl>
+
+              <div class="profile-actions">
+                <a href="login.html" class="btn btn-primary btn-sm">Go to Login Page</a>
+                <a href="index.html" class="btn btn-outline-dark btn-sm">View Public Homepage</a>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Map & Entry Guidance Modal -->
+  <div class="modal-backdrop hidden" id="map-modal" role="dialog" aria-modal="true" aria-labelledby="map-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="demo-badge">SAMPLE LOCATION PREVIEW</span>
+          <h3 id="map-modal-title">Facility Location</h3>
+          <p class="modal-subtitle" id="map-modal-address"></p>
+        </div>
+        <button type="button" class="modal-close" id="close-map-modal" aria-label="Close map modal">
+          &times;
+        </button>
+      </div>
+
+      <div class="modal-body" id="map-modal-body"></div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline-dark" id="map-modal-cancel">Close</button>
+        <a
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-primary"
+          id="map-modal-external-link"
+        >
+          Open in Google Maps
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Report Incorrect Availability Modal -->
+  <div class="modal-backdrop hidden" id="report-modal" role="dialog" aria-modal="true" aria-labelledby="report-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="demo-badge">DRIVER REPORT</span>
+          <h3 id="report-modal-title">Report Incorrect Availability</h3>
+          <p class="modal-subtitle" id="report-facility-subtitle"></p>
+        </div>
+        <button type="button" class="modal-close" id="close-report-modal" aria-label="Close report modal">
+          &times;
+        </button>
+      </div>
+
+      <form id="report-form" class="modal-body" novalidate>
+        <input type="hidden" id="report-facility-id" value="" />
+
+        <div class="form-group">
+          <label for="report-issue-select">Observed Issue</label>
+          <select id="report-issue-select" required>
+            <option value="Actually Full">Facility is actually Full</option>
+            <option value="Spaces Available">Spaces are actually Available</option>
+            <option value="Count Significantly Off">Displayed available count is off</option>
+            <option value="Incorrect Charges">Parking charges differ at gate</option>
+            <option value="Temporarily Closed">Gate / facility temporarily closed</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="report-note-input">Additional Note (Optional)</label>
+          <textarea
+            id="report-note-input"
+            rows="3"
+            placeholder="e.g. Gate staff indicated only 2-wheeler bays are open right now."
+          ></textarea>
+        </div>
+
+        <p class="report-disclaimer">
+          Reports are recorded in your session preview and prepared for future submission to Supabase.
+        </p>
+
+        <div class="modal-footer modal-footer-inline">
+          <button type="button" class="btn btn-outline-dark" id="report-modal-cancel">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="report-submit-btn">Submit Report</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast hidden" id="dashboard-toast" role="status" aria-live="polite"></div>
+
+  <script src="js/data.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/driver-dashboard.js"></script>
+</body>
+</html>

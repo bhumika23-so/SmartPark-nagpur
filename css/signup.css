@@ -1,0 +1,58 @@
+/* ==========================================================================
+   SmartPark Nagpur — Sign Up Page Extensions
+   Complements css/styles.css and css/login.css without altering existing files
+   ========================================================================== */
+
+.signup-grid {
+  grid-template-columns: 0.94fr 1.06fr;
+  align-items: start;
+}
+
+.signup-card {
+  padding: 32px;
+}
+
+.signup-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.operator-fields {
+  background: var(--bg-light);
+  border: 1px solid var(--slate-200);
+  border-left: 3px solid var(--emerald-500);
+  border-radius: var(--radius-md);
+  padding: 16px 16px 4px;
+  margin-bottom: 18px;
+}
+
+.operator-fields-header {
+  margin-bottom: 12px;
+}
+
+.operator-fields-header span {
+  font-family: var(--font-heading);
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--emerald-600);
+}
+
+@media (max-width: 960px) {
+  .signup-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .signup-card {
+    padding: 24px 18px;
+  }
+
+  .signup-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}

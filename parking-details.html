@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="SmartPark Nagpur — View detailed parking facility capacity, charges, hours, interactive Leaflet map location, and submit advisory availability reports."
+  />
+  <title>Parking Facility Details — SmartPark Nagpur</title>
+
+  <!-- Match Existing Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Leaflet CSS for Interactive OpenStreetMap -->
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    crossorigin=""
+  />
+
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/parking-details.css" />
+</head>
+<body class="details-body">
+  <a class="skip-link" href="#details-main">Skip to facility details</a>
+
+  <!-- Top Navigation Header -->
+  <header class="details-header">
+    <div class="container details-header-inner">
+      <a href="index.html" class="brand" aria-label="SmartPark Nagpur Homepage">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="28" height="28" rx="8" fill="#10B981" />
+            <path
+              d="M9.5 21V7.5H15.2C18.1 7.5 19.9 9.2 19.9 11.8C19.9 14.4 18.1 16.1 15.2 16.1H12.3V21H9.5ZM12.3 13.7H14.9C16.3 13.7 17.1 13 17.1 11.8C17.1 10.6 16.3 9.9 14.9 9.9H12.3V13.7Z"
+              fill="#0A192F"
+            />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>SmartPark</strong>
+          <small>Nagpur</small>
+        </span>
+      </a>
+
+      <nav class="details-header-actions" aria-label="Page Navigation">
+        <a href="driver-dashboard.html" class="header-nav-link" id="back-to-dashboard-link">
+          &larr; Back to Driver Dashboard
+        </a>
+        <a href="#report-section" class="btn btn-primary btn-sm" id="jump-to-report-btn">
+          Report Incorrect Availability
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="details-main" id="details-main">
+    <div class="container">
+      <!-- Not Found State (shown if unknown facility ID is passed in URL) -->
+      <section class="not-found-card hidden" id="not-found-section" aria-labelledby="not-found-title">
+        <span class="demo-badge">FACILITY NOT FOUND</span>
+        <h1 id="not-found-title">We couldn&rsquo;t find that parking facility</h1>
+        <p id="not-found-message">
+          The facility ID in the URL does not match any listed Nagpur parking location.
+        </p>
+        <div class="not-found-actions">
+          <a href="driver-dashboard.html" class="btn btn-primary">Back to Driver Dashboard</a>
+          <a href="parking-details.html?id=sitabuldi-central" class="btn btn-outline-dark">
+            View Sitabuldi Sample Facility
+          </a>
+        </div>
+      </section>
+
+      <!-- Main Facility Details Content -->
+      <div id="details-content">
+        <!-- Hero Facility Summary Banner -->
+        <section class="facility-hero-card" aria-labelledby="facility-name">
+          <div class="facility-hero-top">
+            <div>
+              <div class="hero-badges-row">
+                <span class="demo-badge" id="demo-data-badge">SAMPLE DEMO DATA</span>
+                <span class="status-badge status-available" id="facility-open-status">Open</span>
+                <span class="type-pill" id="facility-type-pill">Multi-Level Parking</span>
+              </div>
+              <h1 class="facility-title" id="facility-name">Loading parking facility...</h1>
+              <p class="facility-address" id="facility-address"></p>
+            </div>
+
+            <div class="hero-cta-group">
+              <a
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-primary"
+                id="get-directions-btn"
+              >
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <polygon points="3 11 22 2 13 21 11 13 3 11" />
+                </svg>
+                <span>Get Directions</span>
+              </a>
+              <a href="#report-section" class="btn btn-outline-light" id="hero-report-btn">
+                Report Incorrect Availability
+              </a>
+            </div>
+          </div>
+
+          <!-- Sample Notice Bar -->
+          <div class="sample-notice-bar" role="note">
+            <span>
+              <strong>Demo Information Notice:</strong> Initial capacity, open spaces, charges, and timestamps
+              shown on this page are sample data for prototype preview, not live sensor feeds.
+            </span>
+            <span id="last-updated-display">Last updated: —</span>
+          </div>
+        </section>
+
+        <!-- 2. Availability Highlights Grid -->
+        <section class="availability-metrics-grid" aria-label="Facility Availability and Capacity">
+          <article class="detail-kpi-card detail-kpi-emerald">
+            <span class="detail-kpi-label">Available Spaces (Sample)</span>
+            <strong class="detail-kpi-value" id="metric-available-spaces">0</strong>
+            <span class="detail-kpi-sub" id="metric-availability-percent">0% currently open</span>
+          </article>
+
+          <article class="detail-kpi-card">
+            <span class="detail-kpi-label">Total Capacity</span>
+            <strong class="detail-kpi-value" id="metric-total-capacity">0</strong>
+            <span class="detail-kpi-sub">Total designated bays</span>
+          </article>
+
+          <article class="detail-kpi-card">
+            <span class="detail-kpi-label">Occupied Spaces</span>
+            <strong class="detail-kpi-value" id="metric-occupied-spaces">0</strong>
+            <span class="detail-kpi-sub">Calculated from reported capacity</span>
+          </article>
+
+          <article class="detail-kpi-card">
+            <span class="detail-kpi-label">Parking Charges</span>
+            <strong class="detail-kpi-value detail-kpi-charges" id="metric-charges">₹0 / hr</strong>
+            <span class="detail-kpi-sub" id="metric-charges-sub">2-Wheeler &amp; 4-Wheeler rates</span>
+          </article>
+        </section>
+
+        <!-- Progress Bar Card -->
+        <section class="occupancy-banner-card" aria-label="Reported Occupancy Ratio">
+          <div class="occupancy-banner-head">
+            <div>
+              <h2>Reported Space Availability (Sample Data)</h2>
+              <p id="occupancy-summary-text">0 of 0 spaces available</p>
+            </div>
+            <span class="discovery-pill">Parking Discovery Only • No Booking</span>
+          </div>
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" id="availability-progress-bar" style="width: 0%"></div>
+          </div>
+        </section>
+
+        <!-- Two-Column Main Detail + Map -->
+        <div class="details-two-col">
+          <!-- Left: Facility Information -->
+          <section class="info-card" aria-labelledby="facility-specs-heading">
+            <span class="section-eyebrow">Facility Specifications</span>
+            <h2 id="facility-specs-heading">Parking Facility Information</h2>
+
+            <dl class="specs-list">
+              <div class="spec-row">
+                <dt>Parking Name</dt>
+                <dd id="spec-name">—</dd>
+              </div>
+              <div class="spec-row">
+                <dt>Complete Address</dt>
+                <dd id="spec-address">—</dd>
+              </div>
+              <div class="spec-row">
+                <dt>Parking Type</dt>
+                <dd id="spec-type">—</dd>
+              </div>
+              <div class="spec-row">
+                <dt>Opening &amp; Closing Hours</dt>
+                <dd id="spec-hours">—</dd>
+              </div>
+              <div class="spec-row">
+                <dt>Operating Status</dt>
+                <dd id="spec-status">—</dd>
+              </div>
+              <div class="spec-row">
+                <dt>4-Wheeler Charges</dt>
+                <dd id="spec-car-rate">—</dd>
+              </div>
+              <div class="spec-row">
+                <dt>2-Wheeler Charges</dt>
+                <dd id="spec-bike-rate">—</dd>
+              </div>
+              <div class="spec-row">
+                <dt>Entry &amp; Landmark Note</dt>
+                <dd id="spec-entry-note">—</dd>
+              </div>
+            </dl>
+
+            <div class="amenities-wrap">
+              <h3>Facility Features</h3>
+              <div class="amenities-list" id="spec-amenities"></div>
+            </div>
+
+            <!-- Quick Sample Facility Switcher for Testing URL IDs -->
+            <div class="sample-switcher">
+              <label for="sample-facility-select">Preview another sample Nagpur facility:</label>
+              <select id="sample-facility-select"></select>
+            </div>
+          </section>
+
+          <!-- Right: Interactive Leaflet + OpenStreetMap Location -->
+          <section class="map-card" aria-labelledby="map-section-heading">
+            <div class="map-card-header">
+              <div>
+                <span class="section-eyebrow">Location &amp; Navigation</span>
+                <h2 id="map-section-heading">Interactive Facility Map</h2>
+              </div>
+              <span class="coords-chip" id="coords-chip">21.14° N, 79.08° E</span>
+            </div>
+
+            <div
+              class="leaflet-map-container"
+              id="parking-map"
+              role="region"
+              aria-label="Interactive OpenStreetMap showing parking facility location"
+            >
+              <p class="map-loading-text" id="map-fallback-text">
+                Loading OpenStreetMap view...
+              </p>
+            </div>
+
+            <div class="map-card-footer">
+              <p id="map-distance-note">
+                Map powered by Leaflet &amp; OpenStreetMap.
+              </p>
+              <a
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-primary btn-sm"
+                id="map-directions-btn"
+              >
+                Get Directions (Google Maps)
+              </a>
+            </div>
+          </section>
+        </div>
+
+        <!-- 5. Report Incorrect Availability Form -->
+        <section class="report-card" id="report-section" aria-labelledby="report-section-heading">
+          <div class="report-card-grid">
+            <div class="report-info-col">
+              <span class="section-eyebrow">Community Feedback</span>
+              <h2 id="report-section-heading">Report Incorrect Availability</h2>
+              <p class="report-lead">
+                Notice a mismatch between the displayed sample availability and conditions at the parking gate?
+                Share a quick update below.
+              </p>
+
+              <div class="advisory-policy-box" role="note">
+                <strong>How Driver Reports Work:</strong>
+                <p>
+                  Driver reports are sent to the parking operator&rsquo;s review queue and
+                  <strong>do not directly change official availability</strong>. Only verified
+                  parking operators can update official slot counts.
+                </p>
+              </div>
+            </div>
+
+            <form class="report-form-col" id="details-report-form" novalidate>
+              <div class="form-group">
+                <label for="details-report-issue">What seems incorrect?</label>
+                <select id="details-report-issue" required>
+                  <option value="Actually Full">Facility is actually Full</option>
+                  <option value="Spaces Available">Spaces are actually Available</option>
+                  <option value="Count Significantly Off">Available space count is off</option>
+                  <option value="Incorrect Charges">Parking charges differ at gate</option>
+                  <option value="Facility Closed">Facility appears Closed</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="details-report-comment">Driver Comment</label>
+                <textarea
+                  id="details-report-comment"
+                  rows="4"
+                  placeholder="Describe what you observed at the entrance or parking bays..."
+                  required
+                ></textarea>
+              </div>
+
+              <div class="report-form-actions">
+                <button type="submit" class="btn btn-primary" id="submit-report-btn">
+                  Submit Availability Report
+                </button>
+                <a href="driver-dashboard.html" class="btn btn-outline-dark">
+                  Back to Driver Dashboard
+                </a>
+              </div>
+
+              <div class="report-feedback hidden" id="details-report-feedback" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="details-footer">
+    <div class="container details-footer-inner">
+      <p>SmartPark Nagpur • Parking Discovery Prototype (Sample Demo Data Only)</p>
+      <div class="details-footer-links">
+        <a href="driver-dashboard.html">Driver Dashboard</a>
+        <a href="index.html">Homepage</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Leaflet JS for Interactive OpenStreetMap -->
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    crossorigin=""
+  ></script>
+
+  <script src="js/data.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/parking-details.js"></script>
+</body>
+</html>
