@@ -81,6 +81,11 @@
           <span class="nav-count-badge" id="reports-count-badge">0</span>
         </button>
 
+        <button type="button" class="sidebar-link" data-view="blocked-gate">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="m5.6 5.6 12.8 12.8" /></svg>
+          <span>Blocked Gate</span>
+        </button>
+
         <button type="button" class="sidebar-link" data-view="profile">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
@@ -140,7 +145,7 @@
         <div class="topbar-badges">
           <span class="demo-notice-pill" title="Sample dataset preview">
             <span class="notice-dot" aria-hidden="true"></span>
-            Operator-Reported Availability — Not Sensor-Verified
+            Sample Data Preview — Not Sensor-Verified
           </span>
           <span class="session-pill" id="supabase-session-pill">
             Supabase Ready (Preview Mode)
@@ -153,15 +158,15 @@
         <section class="overview-section" id="overview-section" aria-label="Parking Overview">
           <div class="kpi-grid">
             <article class="kpi-card">
-              <span class="kpi-label">Parking Facilities</span>
+              <span class="kpi-label">Sample Parking Hubs</span>
               <strong class="kpi-value" id="kpi-total-hubs">0</strong>
               <span class="kpi-meta">Across key Nagpur corridors</span>
             </article>
 
             <article class="kpi-card kpi-card-accent">
-              <span class="kpi-label">Operator-Reported Open Spaces</span>
+              <span class="kpi-label">Reported Open Spaces (Demo)</span>
               <strong class="kpi-value" id="kpi-open-spaces">0</strong>
-              <span class="kpi-meta">From operator updates</span>
+              <span class="kpi-meta">Illustrative preview total</span>
             </article>
 
             <article class="kpi-card">
@@ -226,7 +231,7 @@
           </div>
 
           <div class="results-bar">
-            <span class="results-count" id="dashboard-results-count">Loading live parking facilities...</span>
+            <span class="results-count" id="dashboard-results-count">Showing 0 sample facilities</span>
             <span class="demo-inline-warning">
               * Availability &amp; timestamps are sample demo data, not live IoT sensors.
             </span>
@@ -276,6 +281,62 @@
               <strong>Report Incorrect Availability</strong>.
             </p>
           </div>
+        </section>
+
+        <!-- View: Blocked Gate Complaint -->
+        <section class="panel-section hidden" id="gate-section" aria-labelledby="gate-heading">
+          <div class="panel-header">
+            <div>
+              <span class="section-eyebrow">Resident Complaint</span>
+              <h2 id="gate-heading">Report Blocked Gate</h2>
+              <p class="section-subtitle">
+                Is a stranger&rsquo;s vehicle blocking your gate? Urgent cases: call 112.
+                This app does not alert the police by itself, so also send your complaint on WhatsApp.
+              </p>
+            </div>
+          </div>
+
+          <form id="gc-form" class="profile-details-card" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="gc-plate">Vehicle Number</label>
+                <input type="text" id="gc-plate" placeholder="MH31AB1234" maxlength="14" />
+              </div>
+              <div class="form-group">
+                <label for="gc-model">Car Model and Colour</label>
+                <input type="text" id="gc-model" placeholder="e.g. White Maruti Swift" maxlength="60" />
+              </div>
+            </div>
+              <div class="form-group">
+                <label for="gc-photo">Photo of the Vehicle and Gate</label>
+                <input type="file" id="gc-photo" accept="image/*" />
+              </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="gc-name">Your Name</label>
+                <input type="text" id="gc-name" autocomplete="name" maxlength="60" />
+              </div>
+              <div class="form-group">
+                <label for="gc-mobile">Mobile Number</label>
+                <input type="tel" id="gc-mobile" placeholder="10-digit number" maxlength="10" />
+              </div>
+            </div>
+              <div class="form-group">
+                <label for="gc-address">House Address</label>
+                <textarea id="gc-address" rows="2" maxlength="200" placeholder="House no., lane, area"></textarea>
+              </div>
+              <div class="form-group">
+                <label for="gc-details">Complaint</label>
+                <textarea id="gc-details" rows="3" maxlength="300" placeholder="e.g. Car parked across my gate since 9 am."></textarea>
+              </div>
+            <p class="form-feedback hidden" id="gc-feedback" role="alert" style="margin-bottom: 14px"></p>
+            <button type="submit" class="btn btn-primary" id="gc-submit">Submit Complaint</button>
+          </form>
+
+          <div class="panel-header" style="margin-top: 28px; margin-bottom: 14px">
+            <h2>My Complaints</h2>
+          </div>
+          <div class="reports-list" id="gc-my-list"></div>
         </section>
 
         <!-- View: Driver Profile -->
@@ -414,10 +475,10 @@
 
   <!-- Toast Notification -->
   <div class="toast hidden" id="dashboard-toast" role="status" aria-live="polite"></div>
-
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="js/data.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="js/supabase-config.js"></script>
   <script src="js/driver-dashboard.js"></script>
+  <script src="js/gate-complaints.js"></script>
 </body>
 </html>
